@@ -161,6 +161,7 @@ def ambil_permintaan_disetujui(id_users):
 def melakukan_transaksi(user):
     bersihkan_layar()
 
+  
     conn = koneksi()
     cur = conn.cursor()
     cur.execute(
@@ -173,6 +174,7 @@ def melakukan_transaksi(user):
     data = cur.fetchall()
     conn.close()
 
+   
     if len(data) == 0:
         print("Tidak ada permintaan disetujui yang dapat diambil.")
         input("Tekan Enter untuk kembali ke menu...")
@@ -185,7 +187,8 @@ def melakukan_transaksi(user):
 
     if id_permintaan == "0":
         return
-        
+
+
     ditemukan = False
     for baris in data:
         if str(baris[0]) == id_permintaan:
@@ -195,7 +198,8 @@ def melakukan_transaksi(user):
         print("Permintaan tidak ditemukan!")
         input("Tekan Enter untuk kembali ke menu...")
         return
-        
+
+    
     yakin = input("Konfirmasi pengambilan barang ini? (y/n): ")
 
     if yakin == "y":
