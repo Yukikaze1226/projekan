@@ -1,11 +1,13 @@
 import os
 from app.db import koneksi
+from app.ui import tampilkan_logo
 
 def bersihkan_layar():
     os.system("cls")
 
 def registrasi():
     bersihkan_layar()
+    tampilkan_logo()
     print("===== REGISTRASI PETANI =====")
 
     nama = input("Nama lengkap: ")
@@ -39,6 +41,7 @@ def registrasi():
 
 def login():
     bersihkan_layar()
+    tampilkan_logo()
     print("===== LOGIN =====")
     username = input("Username: ")
     password = input("Password: ")
