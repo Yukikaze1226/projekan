@@ -456,14 +456,14 @@ def catat_keluar_fefo(cur, id_user, id_permintaan, id_barang, jumlah, harga):
     id_transaksi = cur.fetchone()[0]
 
     cur.execute(
-        """SELECT detail_transaksi.id_detail, detail_transaksi.sisa, detail_transaksi.tgl_kadaluwarsa
-           FROM detail_transaksi
-           JOIN transaksi ON detail_transaksi.id_transaksi = transaksi.id_transaksi
-           WHERE detail_transaksi.id_barang = %s
-           AND transaksi.jenis_transaksi = 'masuk'
-           AND detail_transaksi.sisa > 0
-           ORDER BY detail_transaksi.tgl_kadaluwarsa ASC NULLS LAST, detail_transaksi.id_detail""",
-        (id_barang,))
+    """SELECT detail_transaksi.id_detail_transaksi, detail_transaksi.sisa, detail_transaksi.tgl_kadaluwarsa
+    FROM detail_transaksi
+    JOIN transaksi ON detail_transaksi.id_transaksi = transaksi.id_transaksi
+    WHERE detail_transaksi.id_barang = %s
+    AND transaksi.jenis_transaksi = 'masuk'
+    AND detail_transaksi.sisa > 0
+    ORDER BY detail_transaksi.tgl_kadaluwarsa ASC NULLS LAST, detail_transaksi.id_detail_transaksi""",
+    (id_barang,))
     batch = cur.fetchall()
 
     kebutuhan = jumlah
@@ -481,8 +481,8 @@ def catat_keluar_fefo(cur, id_user, id_permintaan, id_barang, jumlah, harga):
                 (id_transaksi, id_barang, ambil, harga, b[2]))
 
             cur.execute(
-                "UPDATE detail_transaksi SET sisa = sisa - %s WHERE id_detail = %s",
-                (ambil, b[0]))
+    "UPDATE detail_transaksi SET sisa = sisa - %s WHERE id_detail_transaksi = %s",
+    (ambil, b[0]))
 
             rincian.append("Batch kedaluwarsa " + str(b[2]) + ": " + str(ambil))
             kebutuhan = kebutuhan - ambil
@@ -538,15 +538,18 @@ def barang_keluar(user):
         print("Permintaan tidak ditemukan!")
         input("Tekan Enter untuk kembali ke menu...")
         return
+    print("DEBUG isi permintaan:", permintaan) 
     jumlah = permintaan[3]
     stok = permintaan[5]
     id_barang = permintaan[6]
     harga = permintaan[7]
+    print("DEBUG jumlah, stok, id_barang, harga:", jumlah, stok, id_barang, harga)
     if stok < jumlah:
         print("Stok barang sedang tidak mencukupi!")
         input("Tekan Enter untuk kembali ke menu...")
         return
     yakin = input("Konfirmasi penyerahan barang kepada " + str(permintaan[1]) + "? (y/n, 0 untuk kembali): ")
+    yakin = yakin.strip().lower()
     if yakin == "0":
         return
     if yakin == "y":
